@@ -36,7 +36,7 @@ PROJECTS = [
 ]
 
 def up(html):
-    html = re.sub(r'(src|href)="assets/', r'\1="../assets/', html)
+    html = re.sub(r'(src|href|srcset)="assets/', r'\1="../assets/', html)
     return html
 
 def other_projects(cur):
@@ -65,6 +65,17 @@ for p in PROJECTS:
     # головний заголовок секції стає h1 сторінки
     body = re.sub(r'<h2 class="h1([^"]*)"(.*?)</h2>', r'<h1 class="h1\1"\2</h1>', body, count=1, flags=re.S)
     body = body.replace('id="%s">' % p['sid'], 'id="%s">' % p['sid'], 1)
+    if p['slug'] == 'vplyvai':
+        # на сторінці проєкту замість наліпки — широкий банер (логотипи партнерів уже на ньому)
+        body = re.sub(r'\n\s*<img class="vplyvai-badge"[^\n]*', '', body)
+        body = body.replace('<ul class="partners partners-light"', '<ul class="partners partners-light vplyvai-partners-m"', 1)
+        body = body.replace('<div class="container vplyvai-inner">', '''<div class="container">
+        <picture class="vplyvai-banner">
+          <source media="(max-width: 720px)" srcset="assets/img/vplyvai-banner-mobile.webp" width="1200" height="389">
+          <img src="assets/img/vplyvai-banner.webp" alt="Майстерня політик × Razom for Ukraine: «Впливай»" width="2400" height="600">
+        </picture>
+      </div>
+      <div class="container vplyvai-inner">''', 1)
     extra = ''
     extra_path = os.path.join(root, 'tools', 'extra', p['slug'] + '.html')
     if os.path.exists(extra_path):
