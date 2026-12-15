@@ -374,12 +374,13 @@ mark { background: var(--lime); color: var(--ink); padding: 0 .15em; box-decorat
 .vp-deadline { margin: 0; font-size: 18px; }
 .vp-deadline strong { color: var(--lime); }
 .vp-h3-light { margin-top: clamp(56px, 7vw, 96px); }
-.vp-timeline { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 32px; border-top: 3px solid var(--white); }
+.vp-timeline { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 32px; border-top: 3px solid var(--white); }
 .vp-timeline li { position: relative; padding: 28px 20px 0 0; display: grid; gap: 8px; align-content: start; }
 .vp-timeline li::before { content: ""; position: absolute; top: -11px; left: 0; width: 19px; height: 19px; border-radius: 50%; background: var(--purple); border: 3px solid var(--white); }
-.vp-timeline li.is-key::before { background: var(--lime); border-color: var(--lime); }
+.vp-timeline li.is-key::before { width: 27px; height: 27px; top: -15px; background: var(--lime); border-color: var(--lime); box-shadow: 0 0 0 6px rgba(227,246,104,.3); }
 .vp-when { font-family: var(--font-display); font-size: 18px; line-height: 1.2; }
-.is-key .vp-when { color: var(--lime); }
+.is-key .vp-when { justify-self: start; margin-left: -10px; padding: 6px 12px; border-radius: 12px; background: var(--lime); color: var(--ink); transform: rotate(-2deg); }
+.is-key .vp-what { color: var(--lime); font-weight: 600; }
 .vp-what { font-size: 16px; color: rgba(255,255,255,.85); }
 @media (max-width: 960px) {
   .vp-about, .vp-who, .vp-tracks, .vp-important { grid-template-columns: 1fr; }
@@ -387,6 +388,8 @@ mark { background: var(--lime); color: var(--ink); padding: 0 .15em; box-decorat
   .vp-timeline { grid-template-columns: 1fr; border-top: 0; border-left: 3px solid var(--white); margin-left: 8px; }
   .vp-timeline li { padding: 0 0 28px 28px; }
   .vp-timeline li::before { top: 2px; left: -11px; }
+  .vp-timeline li.is-key::before { top: 4px; left: -15px; }
+  .is-key .vp-when { margin-left: 0; }
 }
 @media (max-width: 720px) { .vp-steps { grid-template-columns: 1fr; } }
 .more-projects { background: var(--paper); border-radius: var(--radius) var(--radius) 0 0; margin-top: calc(-1 * var(--radius)); padding-bottom: calc(clamp(72px, 9vw, 128px) + var(--radius)); }
