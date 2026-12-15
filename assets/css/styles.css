@@ -218,6 +218,7 @@ mark { background: var(--lime); color: var(--ink); padding: 0 .15em; box-decorat
 /* Vplyvai */
 .vplyvai { background: var(--purple); color: var(--white); border-radius: var(--radius) var(--radius) 0 0; margin-top: calc(-1 * var(--radius)); overflow: hidden; }
 .vplyvai-inner { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+.vplyvai-title { font-size: clamp(30px, 4.2vw, 54px); }
 .vplyvai-title span { display: inline; background: var(--white); color: var(--ink); padding: 0 .12em; line-height: 1.25; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .vplyvai-text { margin: 28px 0 32px; font-size: 19px; color: rgba(255,255,255,.85); max-width: 480px; }
 .vplyvai-badge { justify-self: end; width: min(400px, 100%); animation: float 6s ease-in-out infinite; }
