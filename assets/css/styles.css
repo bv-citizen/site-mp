@@ -369,6 +369,7 @@ mark { background: var(--lime); color: var(--ink); padding: 0 .15em; box-decorat
 .vp-steps p { font-size: 17px; color: rgba(255,255,255,.92); }
 .vp-step-n { display: inline-grid; place-items: center; width: 56px; height: 56px; margin-bottom: 18px; border-radius: 50%; background: var(--white); color: var(--purple); font-family: var(--font-display); font-weight: 700; font-size: 24px; box-shadow: 0 0 0 4px var(--purple), 0 0 0 7px var(--white); }
 .vp-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 40px; }
+.vp-cta-end { margin-top: clamp(48px, 6vw, 72px); }
 .vp-deadline { margin: 0; font-size: 18px; }
 .vp-deadline strong { color: var(--lime); }
 .vp-h3-light { margin-top: clamp(56px, 7vw, 96px); }
