@@ -67,7 +67,6 @@ for p in PROJECTS:
     body = body.replace('id="%s">' % p['sid'], 'id="%s">' % p['sid'], 1)
     if p['slug'] == 'vplyvai':
         # на сторінці проєкту замість наліпки — широкий банер (логотипи партнерів уже на ньому)
-        body = body.replace('href="#contacts" data-todo="registration-form"', 'href="#zayavka"', 1)
         body = re.sub(r'\n\s*<img class="vplyvai-badge"[^\n]*', '', body)
         body = body.replace('<ul class="partners partners-light"', '<ul class="partners partners-light vplyvai-partners-m"', 1)
         body = body.replace('<div class="container vplyvai-inner">', '''<div class="container">
