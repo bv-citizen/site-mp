@@ -72,10 +72,12 @@ for p in PROJECTS:
         body = body.replace('<div class="container vplyvai-inner">', '''<div class="container">
         <picture class="vplyvai-banner">
           <source media="(max-width: 720px)" srcset="assets/img/vplyvai-banner-mobile.webp" width="1200" height="389">
-          <img src="assets/img/vplyvai-banner.webp" alt="Майстерня політик × Razom for Ukraine: «Впливай»" width="2400" height="600">
+          <img src="assets/img/vplyvai-partners.webp" alt="Майстерня політик × Razom for Ukraine" width="835" height="142">
         </picture>
       </div>
       <div class="container vplyvai-inner">''', 1)
+        # на ширших екранах логотип «Впливаааай» стоїть праворуч від опису й кнопки
+        body = re.sub(r'(<a class="btn btn-light btn-lg"[^\n]*</a>)', r'\1\n          <img class="vplyvai-wordmark" src="assets/img/vplyvai-wordmark.webp" alt="" width="1385" height="465">', body, count=1)
     extra = ''
     extra_path = os.path.join(root, 'tools', 'extra', p['slug'] + '.html')
     if os.path.exists(extra_path):
