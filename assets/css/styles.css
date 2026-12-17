@@ -401,7 +401,7 @@ mark { background: var(--lime); color: var(--ink); padding: 0 .15em; box-decorat
 .vp-lecture-day { display: inline-block; padding: 6px 16px; border-radius: 14px; background: var(--purple); color: var(--white); font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.15; transform: rotate(-2deg); }
 .vp-lecture-time { font-family: var(--font-display); font-size: clamp(18px, 1.8vw, 22px); }
 .vp-lecture-title { font-family: var(--font-display); font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; margin-top: 24px; }
-.vp-lecture-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin: 22px 0 0; padding-top: 18px; border-top: 1px dashed var(--ink); }
+.vp-lecture-meta { display: grid; grid-template-columns: 1fr; gap: 16px 24px; margin: 22px 0 0; padding-top: 18px; border-top: 1px dashed var(--ink); }
 .vp-lecture-meta dt { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .vp-lecture-meta dd { margin: 4px 0 0; font-size: 17px; font-weight: 600; }
 .vp-lecture-btn { align-self: flex-start; margin-top: 28px; }
