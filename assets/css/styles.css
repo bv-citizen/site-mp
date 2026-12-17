@@ -385,6 +385,7 @@ mark { background: var(--lime); color: var(--ink); padding: 0 .15em; box-decorat
 .vp-cats { list-style: none; counter-reset: cat; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 28px; }
 .vp-cats li { counter-increment: cat; display: flex; gap: 14px; align-items: start; padding: 20px; background: var(--white); border: 2px solid var(--ink); border-radius: var(--radius-sm); font-weight: 500; line-height: 1.35; }
 .vp-cats li::before { content: counter(cat); flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--purple); color: var(--white); font-family: var(--font-display); font-size: 16px; }
+@media (min-width: 1100px) { .vp-cats { display: flex; flex-wrap: wrap; justify-content: center; } .vp-cats li { flex: 0 0 calc((100% - 3 * 14px) / 4); } }
 .vp-important { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; margin-top: 24px; }
 .vp-important li { position: relative; padding-left: 32px; }
 .vp-important li::before { content: "✱"; position: absolute; left: 0; color: var(--purple); font-size: 20px; line-height: 1.3; }
