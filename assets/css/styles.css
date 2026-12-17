@@ -389,6 +389,26 @@ mark { background: var(--lime); color: var(--ink); padding: 0 .15em; box-decorat
 .vp-important li { position: relative; padding-left: 32px; }
 .vp-important li::before { content: "✱"; position: absolute; left: 0; color: var(--purple); font-size: 20px; line-height: 1.3; }
 
+.vp-lectures { background: var(--lime); border-radius: var(--radius) var(--radius) 0 0; margin-top: calc(-1 * var(--radius)); padding-bottom: calc(clamp(72px, 9vw, 128px) + var(--radius)); }
+.vp-lectures .eyebrow { color: var(--purple); }
+.vp-lecture-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; margin-top: 40px; align-items: stretch; }
+.vp-lecture { display: flex; flex-direction: column; border: 2px solid var(--ink); border-radius: var(--radius); padding: clamp(24px, 3vw, 36px); background: var(--white); }
+.vp-lecture-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.vp-lecture-num { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--purple); margin: 0; }
+.vp-lecture-format { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 999px; font-size: 14px; font-weight: 600; }
+.vp-dot { width: 8px; height: 8px; border-radius: 50%; background: #e5484d; }
+.vp-lecture-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 22px 0 0; }
+.vp-lecture-day { display: inline-block; padding: 6px 16px; border-radius: 14px; background: var(--purple); color: var(--white); font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.15; transform: rotate(-2deg); }
+.vp-lecture-time { font-family: var(--font-display); font-size: clamp(18px, 1.8vw, 22px); }
+.vp-lecture-title { font-family: var(--font-display); font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; margin-top: 24px; }
+.vp-lecture-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin: 22px 0 0; padding-top: 18px; border-top: 1px dashed var(--ink); }
+.vp-lecture-meta dt { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.vp-lecture-meta dd { margin: 4px 0 0; font-size: 17px; font-weight: 600; }
+.vp-lecture-btn { align-self: flex-start; margin-top: 28px; }
+.vp-lecture-soon { justify-content: space-between; background: transparent; border-style: dashed; }
+.vp-lecture-soon-text { margin: 28px 0 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; color: var(--purple); }
+.vp-lecture-hint { margin-top: 12px; font-size: 16px; color: var(--ink); opacity: .75; }
+.vp-what a { color: inherit; text-underline-offset: 3px; }
 .vp-apply { background: var(--purple); color: var(--white); border-radius: var(--radius) var(--radius) 0 0; margin-top: calc(-1 * var(--radius)); padding-bottom: calc(clamp(72px, 9vw, 128px) + var(--radius)); }
 .vp-hl { background: var(--white); color: var(--ink); padding: 0 .12em; line-height: 1.25; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .vp-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; }
@@ -410,6 +430,8 @@ mark { background: var(--lime); color: var(--ink); padding: 0 .15em; box-decorat
 .vp-what { font-size: 16px; color: rgba(255,255,255,.85); }
 @media (max-width: 960px) {
   .vp-about, .vp-who, .vp-tracks, .vp-important { grid-template-columns: 1fr; }
+  .vp-lecture-grid { grid-template-columns: 1fr 1fr; }
+  .vp-lecture-main { grid-column: 1 / -1; }
   .vp-steps { grid-template-columns: 1fr 1fr; }
   .vp-timeline { grid-template-columns: 1fr; border-top: 0; border-left: 3px solid var(--white); margin-left: 8px; }
   .vp-timeline li { padding: 0 0 28px 28px; }
@@ -417,7 +439,7 @@ mark { background: var(--lime); color: var(--ink); padding: 0 .15em; box-decorat
   .vp-timeline li.is-key::before { top: 4px; left: -15px; }
   .is-key .vp-when { margin-left: 0; }
 }
-@media (max-width: 720px) { .vp-steps { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .vp-steps, .vp-lecture-grid, .vp-lecture-meta { grid-template-columns: 1fr; } }
 .more-projects { background: var(--paper); border-radius: var(--radius) var(--radius) 0 0; margin-top: calc(-1 * var(--radius)); padding-bottom: calc(clamp(72px, 9vw, 128px) + var(--radius)); }
 .page-project .contacts { background: var(--white); }
 
