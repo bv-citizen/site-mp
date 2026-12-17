@@ -320,6 +320,17 @@ mark { background: var(--lime); color: var(--ink); padding: 0 .15em; box-decorat
 .vplyvai-banner img { display: block; width: 100%; height: auto; }
 .vplyvai-partners-m { display: none; }
 @media (max-width: 720px) { .vplyvai-partners-m { display: flex; } .vplyvai-banner { margin: 0 0 24px; } }
+/* Перший екран «Впливай» на ноутбуці: назва, опис і кнопка видно без прокручування */
+@media (min-width: 721px) {
+  .page-project .vplyvai { --bh: clamp(150px, 28vh, 320px); padding-top: clamp(12px, 3vh, 40px); }
+  .page-project .vplyvai-banner { width: max-content; margin: 0 0 clamp(4px, 2vh, 28px) calc(var(--bh) * -0.21); }
+  .page-project .vplyvai-banner img { width: auto; height: var(--bh); }
+  .page-project .vplyvai-title { font-size: clamp(30px, min(4.2vw, 7.2vh), 60px); }
+  .page-project .vplyvai-title br:nth-of-type(1) { display: none; }
+  .page-project .vplyvai-title span:first-child { padding-right: 0; }
+  .page-project .vplyvai-title span:first-child::after { content: " "; }
+  .page-project .vplyvai-text { margin: clamp(14px, 2.6vh, 28px) 0 clamp(18px, 3.4vh, 32px); max-width: 640px; }
+}
 .program { background: var(--white); border-radius: var(--radius) var(--radius) 0 0; margin-top: calc(-1 * var(--radius)); }
 .program .guide-grid { margin-top: 40px; }
 
