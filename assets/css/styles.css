@@ -405,6 +405,9 @@ mark { background: var(--lime); color: var(--ink); padding: 0 .15em; box-decorat
 .vp-lecture-meta { display: grid; grid-template-columns: 1fr; gap: 16px 24px; margin: 22px 0 0; padding-top: 18px; border-top: 1px dashed var(--ink); }
 .vp-lecture-meta dt { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .vp-lecture-meta dd { margin: 4px 0 0; font-size: 17px; font-weight: 600; }
+.vp-speaker { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-start; }
+.vp-speaker-text { flex: 1 1 240px; }
+.vp-speaker-photo { flex: none; width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 3px solid var(--purple); }
 .vp-speaker-name { display: block; font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--purple); }
 .vp-speaker-bio { display: block; margin-top: 6px; font-size: 16px; font-weight: 400; line-height: 1.45; }
 .vp-lecture-btn { align-self: flex-start; margin-top: 28px; }
