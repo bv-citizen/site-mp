@@ -316,23 +316,26 @@ mark { background: var(--lime); color: var(--ink); padding: 0 .15em; box-decorat
 .page-project .project, .page-project .guide, .page-project .vplyvai { margin-top: 0; }
 .page-project .vplyvai { padding-bottom: calc(clamp(72px, 9vw, 128px) + var(--radius)); }
 .page-project .vplyvai-inner { grid-template-columns: 1fr; }
-.vplyvai-banner { display: block; margin: calc(-1 * clamp(24px, 5vw, 72px)) -5.9% clamp(24px, 3vw, 48px); }
-.vplyvai-banner img { display: block; width: 100%; height: auto; }
 .vplyvai-partners-m { display: none; }
-@media (max-width: 720px) { .vplyvai-partners-m { display: flex; } .vplyvai-banner { margin: 0 0 24px; } }
+@media (max-width: 720px) { .vplyvai-partners-m { display: flex; } .vplyvai-banner { display: none; }
+  .page-project .vplyvai-inner > div { display: flex; flex-direction: column; align-items: flex-start; }
+  .page-project .vplyvai-wordmark { order: -1; width: 100%; margin-bottom: 32px; } }
 /* Перший екран «Впливай» на ноутбуці: назва, опис і кнопка видно без прокручування */
-.vplyvai-wordmark { display: none; }
+.vp-flow { display: block; width: 100%; height: auto; overflow: visible; }
+.vp-flow path, .vp-flow use { fill: var(--purple); stroke: var(--white); stroke-width: 27.5; stroke-miterlimit: 2; paint-order: stroke; }
+.vp-flow defs path { fill: inherit; stroke: inherit; }
+.vp-flow-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.vp-flow-btn:focus-visible { outline: 3px solid var(--lime); outline-offset: 8px; border-radius: var(--radius-sm); }
 @media (min-width: 721px) {
   .page-project .vplyvai { padding-top: clamp(28px, 6vh, 64px); }
-  .page-project .vplyvai-banner { width: max-content; margin: 0 0 clamp(20px, 5vh, 48px) calc(var(--lh) * -0.12); --lh: clamp(40px, 7vh, 64px); }
-  .page-project .vplyvai-banner img { width: auto; height: var(--lh); }
+  .page-project .vplyvai-banner { display: block; width: auto; height: var(--lh); margin: 0 0 clamp(20px, 5vh, 48px) calc(var(--lh) * -0.12); --lh: clamp(40px, 7vh, 64px); }
   .page-project .vplyvai-inner { position: relative; }
   .page-project .vplyvai-title { font-size: clamp(30px, min(4.2vw, 7.2vh), 60px); }
   .page-project .vplyvai-title br:nth-of-type(1) { display: none; }
   .page-project .vplyvai-title span:first-child { padding-right: 0; }
   .page-project .vplyvai-title span:first-child::after { content: " "; }
   .page-project .vplyvai-text { margin: clamp(14px, 2.6vh, 28px) 0 clamp(18px, 3.4vh, 32px); max-width: 560px; }
-  .page-project .vplyvai-wordmark { display: block; width: min(100%, 420px); height: auto; margin-top: 32px; }
+  .page-project .vplyvai-wordmark { width: min(100%, 420px); margin-top: 32px; }
 }
 @media (min-width: 1024px) {
   .page-project .vplyvai-wordmark { position: absolute; right: 24px; bottom: 0; width: min(46%, 560px); margin: 0; }
