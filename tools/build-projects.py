@@ -66,18 +66,17 @@ for p in PROJECTS:
     body = re.sub(r'<h2 class="h1([^"]*)"(.*?)</h2>', r'<h1 class="h1\1"\2</h1>', body, count=1, flags=re.S)
     body = body.replace('id="%s">' % p['sid'], 'id="%s">' % p['sid'], 1)
     if p['slug'] == 'vplyvai':
-        # на сторінці проєкту замість наліпки — широкий банер (логотипи партнерів уже на ньому)
+        # на сторінці проєкту замість наліпки — широкий рядок логотипів партнерів
         body = re.sub(r'\n\s*<img class="vplyvai-badge"[^\n]*', '', body)
         body = body.replace('<ul class="partners partners-light"', '<ul class="partners partners-light vplyvai-partners-m"', 1)
         body = body.replace('<div class="container vplyvai-inner">', '''<div class="container">
-        <picture class="vplyvai-banner">
-          <source media="(max-width: 720px)" srcset="assets/img/vplyvai-banner-mobile.webp" width="1200" height="389">
-          <img src="assets/img/vplyvai-partners.webp" alt="Майстерня політик × Razom for Ukraine" width="835" height="142">
-        </picture>
+        <img class="vplyvai-banner" src="assets/img/vplyvai-partners.webp" alt="Майстерня політик × Razom for Ukraine" width="835" height="142">
       </div>
       <div class="container vplyvai-inner">''', 1)
-        # на ширших екранах логотип «Впливаааай» стоїть праворуч від опису й кнопки
-        body = re.sub(r'(<a class="btn btn-light btn-lg"[^\n]*</a>)', r'\1\n          <img class="vplyvai-wordmark" src="assets/img/vplyvai-wordmark.webp" alt="" width="1385" height="465">', body, count=1)
+        # рухомий логотип «Впливаааай»: праворуч від опису й кнопки, на телефоні — над назвою (рух — у main.js)
+        logo = open(os.path.join(root, 'tools', 'extra', 'vplyvai-logo.svg'), encoding='utf-8').read().rstrip()
+        logo = '\n'.join('            ' + l for l in logo.split('\n'))
+        body = re.sub(r'(<a class="btn btn-light btn-lg"[^\n]*</a>)', lambda m: m.group(1) + '\n          <div class="vplyvai-wordmark">\n' + logo + '\n          </div>', body, count=1)
     extra = ''
     extra_path = os.path.join(root, 'tools', 'extra', p['slug'] + '.html')
     if os.path.exists(extra_path):
